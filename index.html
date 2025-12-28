@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NFS Mobile: Ultra Racing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-screen" class="overlay">
+        <div class="garage-window">
+            <h1 class="nfs-logo">ULTRA MOBILE</h1>
+            <input type="text" id="nickname-input" placeholder="DRIVER NAME..." maxlength="12">
+            <button class="menu-btn start" onclick="confirmNickname()">START</button>
+        </div>
+    </div>
+
+    <div id="main-menu" class="overlay" style="display:none;">
+        <div class="garage-window">
+            <div class="top-info">
+                <h1 id="world-title">WORLD 1</h1>
+                <div class="stats-nfs">PTS: <span id="money-display" class="neon-text">0</span> | 🏆: <span id="awards-display">0</span></div>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="filterRarity('COMMON')">COMMON</button>
+                <button class="tab-btn" onclick="filterRarity('EPIC')">EPIC</button>
+                <button class="tab-btn" onclick="filterRarity('LEGEND')">LEGEND</button>
+            </div>
+
+            <div id="cars-grid" class="grid-container"></div>
+
+            <div class="settings-nfs">
+                <select id="gfx-select" onchange="updateSettings()">
+                    <option value="low">GFX: LOW</option>
+                    <option value="medium" selected>GFX: MED</option>
+                    <option value="ultra">GFX: ULTRA</option>
+                </select>
+                <select id="diff-select">
+                    <option value="EASY">EASY</option>
+                    <option value="HARD">HARD</option>
+                </select>
+            </div>
+
+            <div class="action-bar">
+                <button class="menu-btn start" onclick="startGame()">RACE</button>
+                <button class="menu-btn" onclick="openCase()">CASE</button>
+                <button id="world-btn" class="menu-btn" onclick="tryBuyTicket()">TICKET</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ui" style="display: none;">
+        <div class="game-hud">
+            <div id="race-speed">0 KM/H</div>
+            <div id="race-pts">PTS: 0</div>
+        </div>
+
+        <div id="mobile-controls">
+            <div class="ctrl-group left-side">
+                <button id="btn-left" class="touch-btn">◀</button>
+                <button id="btn-right" class="touch-btn">▶</button>
+            </div>
+            <div class="ctrl-group right-side">
+                <button id="btn-gas" class="touch-btn gas-btn">GAS</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

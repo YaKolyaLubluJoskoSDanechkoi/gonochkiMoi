@@ -1,0 +1,38 @@
+:root { --neon: #00f2ff; --green: #00ff66; }
+body { margin: 0; background: #000; color: #fff; font-family: 'Orbitron', sans-serif; overflow: hidden; touch-action: none; }
+
+.overlay { position: fixed; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; z-index: 100; }
+.garage-window { 
+    background: #0a0a0f; border-left: 4px solid var(--neon); padding: 15px; 
+    width: 90vw; max-height: 90vh; overflow-y: auto; border-radius: 0 20px 0 20px;
+}
+
+.nfs-logo { font-size: 1.8rem; color: var(--neon); font-style: italic; }
+.grid-container { 
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; 
+    height: 180px; overflow-y: auto; margin: 10px 0; 
+}
+
+.car-card { background: #15151a; border: 1px solid #333; padding: 10px; font-size: 0.7rem; text-align: center; }
+.car-card.active { border-color: var(--green); background: #001a0a; }
+
+.menu-btn { 
+    background: none; border: 1px solid #fff; color: #fff; padding: 8px; 
+    font-size: 0.8rem; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); 
+}
+
+/* МОБИЛЬНЫЙ HUD И КНОПКИ */
+.game-hud { position: fixed; top: 10px; width: 100%; text-align: center; font-weight: 900; pointer-events: none; }
+#mobile-controls { 
+    position: fixed; bottom: 30px; width: 100%; display: flex; 
+    justify-content: space-between; padding: 0 30px; box-sizing: border-box; z-index: 200;
+}
+
+.touch-btn { 
+    width: 70px; height: 70px; background: rgba(255,255,255,0.1); 
+    border: 2px solid var(--neon); color: #fff; border-radius: 50%;
+    font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.gas-btn { width: 90px; height: 90px; background: rgba(0, 255, 102, 0.2); border-color: var(--green); }
+.ctrl-group { display: flex; gap: 20px; }
